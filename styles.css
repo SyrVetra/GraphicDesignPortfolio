@@ -29,20 +29,39 @@ a { color: inherit; }
 /* ── home ───────────────────────────────────────────── */
 .home-body { overflow: hidden; }
 .home { position: relative; }
-.stage { display: block; width: 100vw; height: 100vh; height: 100dvh; }
+.frame { position: relative; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; }
+.stage, .hits { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 
 .ray { cursor: pointer; outline: none; }
 .ray-hit { fill: transparent; pointer-events: all; }
 .ray:focus-visible .ray-hit { stroke: var(--glow); stroke-width: 8; stroke-linejoin: round; }
 .ray-preview { opacity: 0; transition: opacity 0.35s ease; pointer-events: none; }
-.ray.is-active .ray-preview { opacity: 1; }
+.ray-preview.is-active { opacity: 1; }
 .ray-preview image { opacity: 0; transition: opacity 0.6s ease; }
 .ray-preview image.on { opacity: 1; }
+.ray-preview image:not(.ready) { display: none; }
+
+/* Arcade "heavy hit" screen shake when a ray is entered.
+   Each step jumps (no easing) and the jolts shrink, like a fighting-game impact. */
+.stage.is-shaking { animation: shake 0.36s steps(1, end); }
+@keyframes shake {
+  0%   { transform: translate(0, 0); }
+  8%   { transform: translate(-1.6vmin, 1vmin); }
+  16%  { transform: translate(1.4vmin, -1.2vmin); }
+  24%  { transform: translate(-1.2vmin, -0.6vmin); }
+  32%  { transform: translate(1vmin, 0.9vmin); }
+  42%  { transform: translate(-0.7vmin, 0.5vmin); }
+  52%  { transform: translate(0.6vmin, -0.5vmin); }
+  64%  { transform: translate(-0.4vmin, 0.3vmin); }
+  76%  { transform: translate(0.25vmin, -0.2vmin); }
+  88%  { transform: translate(-0.1vmin, 0.1vmin); }
+  100% { transform: translate(0, 0); }
+}
 
 /* tall phone screens: show the whole artwork, centred */
 @media (max-aspect-ratio: 1/1) {
   .home { display: grid; place-items: center; min-height: 100vh; min-height: 100dvh; }
-  .stage { height: auto; aspect-ratio: 1440 / 900; }
+  .frame { height: auto; aspect-ratio: 1440 / 900; }
 }
 
 /* ── section pages ──────────────────────────────────── */
@@ -211,4 +230,5 @@ a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   .ray-preview, .ray-preview image { transition: none; }
+  .stage.is-shaking { animation: none; }
 }

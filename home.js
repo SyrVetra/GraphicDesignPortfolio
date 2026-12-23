@@ -40,7 +40,8 @@
   if (S.home && S.home.alt) document.getElementById("art").setAttribute("aria-label", S.home.alt);
 
   const defs = document.getElementById("clips");
-  const layer = document.getElementById("rays");
+  const layer = document.getElementById("rays");  // previews, inside the shaking picture
+  const hits = document.getElementById("hits");    // links, in the still layer on top
   const rays = [];
 
   sections.forEach((sec, i) => {
@@ -59,14 +60,17 @@
     const preview = el("g", { class: "ray-preview", "clip-path": `url(#${clipId})`, "aria-hidden": "true" });
     const imgs = (sec.preview || []).map((src, k) => {
       const img = el("image", { href: src, x: box.x, y: box.y, width: box.w, height: box.h, preserveAspectRatio: "xMidYMid slice", class: k ? "" : "on" });
+      // only show it once it has loaded, so a missing file shows nothing
+      img.addEventListener("load", () => img.classList.add("ready"));
       preview.append(img);
       return img;
     });
 
     const hit = el("polygon", { class: "ray-hit", points: pts(ray.points) });
-    a.append(preview, hit);
-    layer.append(a);
-    rays.push({ a, imgs, timer: null });
+    a.append(hit);
+    layer.append(preview);
+    hits.append(a);
+    rays.push({ a, preview, imgs, timer: null });
 
   });
 
@@ -78,6 +82,8 @@
     active = i;
     const r = rays[i];
     r.a.classList.add("is-active");
+    r.preview.classList.add("is-active");
+    shake();
     if (r.imgs.length > 1 && !reduced) {
       let k = 0;
       r.timer = setInterval(() => {
@@ -87,10 +93,19 @@
       }, 1400);
     }
   }
+  // restart the screen shake (see .is-shaking in styles.css)
+  function shake() {
+    const st = document.getElementById("stage");
+    st.classList.remove("is-shaking");
+    void st.getBoundingClientRect(); // lets the animation start again
+    st.classList.add("is-shaking");
+  }
+  document.getElementById("stage").addEventListener("animationend", (e) => e.currentTarget.classList.remove("is-shaking"));
   function deactivate() {
     if (active == null) return;
     const r = rays[active];
     r.a.classList.remove("is-active");
+    r.preview.classList.remove("is-active");
     clearInterval(r.timer);
     r.imgs.forEach((img, k) => img.classList.toggle("on", k === 0));
     active = null;
@@ -119,9 +134,9 @@
   // ── fit the artwork to the screen ────────────────────
   // Wide screens: the art fills the screen. Tall phone screens: the whole
   // artwork is shown.
-  const stage = document.getElementById("stage");
   const tall = matchMedia("(max-aspect-ratio: 1/1)");
-  const fit = () => stage.setAttribute("preserveAspectRatio", tall.matches ? "xMidYMid meet" : "xMidYMin slice");
+  const fit = () => ["stage", "hits"].forEach((id) =>
+    document.getElementById(id).setAttribute("preserveAspectRatio", tall.matches ? "xMidYMid meet" : "xMidYMin slice"));
   tall.addEventListener("change", fit);
   fit();
 

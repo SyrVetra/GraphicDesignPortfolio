@@ -8,18 +8,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body class="home-body">
 <main class="home">
   <h1 class="sr-only" id="site-name"></h1>
-  <svg class="stage" id="stage" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice" aria-labelledby="site-name">
-    <defs id="clips"></defs>
-    <image id="art" href="images/home.jpg" x="0" y="0" width="1440" height="900"></image>
-    <g id="rays"></g>
-  </svg>
+  <div class="frame">
+    <!-- the picture layer: artwork + previews (this is what shakes) -->
+    <svg class="stage" id="stage" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice" aria-labelledby="site-name">
+      <defs id="clips"></defs>
+      <image id="art" href="images/home.jpg" x="0" y="0" width="1440" height="900"></image>
+      <g id="rays"></g>
+    </svg>
+    <!-- the click layer: invisible ray shapes (stays still) -->
+    <svg class="hits" id="hits" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice"></svg>
+  </div>
 </main>
-<script src="content.js?v=3"></script>
-<script src="home.js?v=3"></script>
+<script src="content.js?v=4"></script>
+<script src="home.js?v=4"></script>
 </body>
 </html>
