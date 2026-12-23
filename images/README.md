@@ -11,4 +11,6 @@ Lowercase names, no spaces. JPG or PNG, about 2000px on the long side is plenty.
 | `sketchbook-1-01.jpg` … | Sketchbook pages |
 | `portrait.jpg` | About Me photo |
 
+After editing content.js, bump the `?v=` number on its <script> tags in the .html files so browsers fetch the new copy.
+
 Any slot whose file is missing shows a dashed box with the file name it expects.
