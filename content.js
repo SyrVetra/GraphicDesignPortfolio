@@ -20,28 +20,31 @@ window.SITE = {
   },
 
   // The three rays, top to bottom. Hovering a ray shows its preview
-  // images inside the triangle, one after another. Add 1–4 images each.
+  // image inside the triangle (cut to the triangle's shape; the middle
+  // of the image stays in view). Add more paths to cycle through several.
+  // Titles are not shown on the art; they're used for page names and
+  // screen readers.
   sections: [
     {
       id: "design",
       page: "design.html",
       title: "Graphic Design",
       blurb: "Posters, identities and album art",
-      preview: [],   // e.g. ["images/design-preview-1.jpg", "images/design-preview-2.jpg"]
+      preview: ["images/preview-design.jpg"],
     },
     {
       id: "sketchbooks",
       page: "sketchbooks.html",
       title: "Sketchbooks",
       blurb: "Pages from the books I draw in",
-      preview: [],
+      preview: ["images/preview-sketchbooks.jpg"],
     },
     {
       id: "about",
       page: "about.html",
       title: "About Me",
       blurb: "Who I am and how to reach me",
-      preview: [],
+      preview: ["images/preview-about.jpg"],
     },
   ],
 

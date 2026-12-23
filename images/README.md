@@ -6,7 +6,7 @@ Lowercase names, no spaces. JPG or PNG, about 2000px on the long side is plenty.
 | File | Where it shows |
 | --- | --- |
 | `home.jpg` | The home screen artwork (already here, taken from your PDF) |
-| `design-preview-*.jpg`, `sketch-preview-*.jpg`, `about-preview-*.jpg` | Shown inside each ray when you hover it (add to `preview: [...]` in `content.js`) |
+| `preview-design.jpg`, `preview-sketchbooks.jpg`, `preview-about.jpg` | Shown inside the top, middle and bottom ray when you hover it. Cut to the triangle shape, centred, so keep the important part in the middle |
 | `design-01-a.jpg`, `design-01-b.jpg` … | Graphic Design projects |
 | `sketchbook-1-01.jpg` … | Sketchbook pages |
 | `portrait.jpg` | About Me photo |
