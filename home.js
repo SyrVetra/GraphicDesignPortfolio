@@ -20,7 +20,7 @@
   const RAYS = [
     { points: [APEX, [740, 0], [0, 0], [0, 574]], label: [355, 205], size: 66 },
     { points: [APEX, [0, 574], [0, 900], [320, 900]], label: [395, 560], size: 66 },
-    { points: [APEX, [320, 900], [893, 900], [925, 600], [946, 300]], label: [705, 640], size: 54 },
+    { points: [APEX, [320, 900], [893, 900], [925, 600], [946, 300]], label: [770, 490], size: 50 },
   ];
 
   const sections = (S.sections || []).slice(0, RAYS.length);
@@ -139,7 +139,7 @@
   // artwork is shown, with the section list underneath.
   const stage = document.getElementById("stage");
   const tall = matchMedia("(max-aspect-ratio: 1/1)");
-  const fit = () => stage.setAttribute("preserveAspectRatio", tall.matches ? "xMidYMid meet" : "xMidYMid slice");
+  const fit = () => stage.setAttribute("preserveAspectRatio", tall.matches ? "xMidYMid meet" : "xMidYMin slice");
   tall.addEventListener("change", fit);
   fit();
 
