@@ -76,6 +76,7 @@
 
   // ── preview on hover / focus ─────────────────────────
   let active = null;
+  const shaken = new Set(); // rays that have already shaken the screen
   function activate(i) {
     if (active === i) return;
     deactivate();
@@ -83,7 +84,8 @@
     const r = rays[i];
     r.a.classList.add("is-active");
     r.preview.classList.add("is-active");
-    shake();
+    // each ray shakes the screen only the first time it's entered
+    if (!shaken.has(i)) { shaken.add(i); shake(); }
     if (r.imgs.length > 1 && !reduced) {
       let k = 0;
       r.timer = setInterval(() => {
